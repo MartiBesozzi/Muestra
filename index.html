@@ -11,16 +11,40 @@
         <p>Puntos: <span id="puntos">0</span></p>
         <hr>
 
-        <iframe id="mapa" width="100%" height="400" style="border:2px solid black;" src=""></iframe>
+        <iframe id="mapa" width="100%" height="400" style="border:2px solid black;"></iframe>
         
-        <div class="mt-3">
-            <button class="btn btn-primary w-100 mb-2" id="btn1" onclick="verificar(1)"></button>
-            <button class="btn btn-primary w-100 mb-2" id="btn2" onclick="verificar(2)"></button>
-            <button class="btn btn-primary w-100 mb-2" id="btn3" onclick="verificar(3)"></button>
-            <button class="btn btn-primary w-100 mb-2" id="btn4" onclick="verificar(4)"></button>
+        <div class="mt-3" id="pregunta1">
+            <button class="btn btn-primary w-100 mb-2" onclick="responder(1, 'Playa Verde', true)">Playa Verde</button>
+            <button class="btn btn-primary w-100 mb-2" onclick="responder(1, 'Playa Charrúa', false)">Playa Charrúa</button>
+            <button class="btn btn-primary w-100 mb-2" onclick="responder(1, 'Puerto Sauce', false)">Puerto Sauce</button>
+            <button class="btn btn-primary w-100 mb-2" onclick="responder(1, 'Entrada con el Sábalo', false)">Entrada con el Sábalo</button>
         </div>
 
-        <p id="resultado" style="display:none;"></p>
-        <button id="btnSiguiente" class="btn btn-success w-100 mt-2" onclick="cargarSiguiente()" style="display:none;">Siguiente</button>
-        <script src="js.js"></script>
+        <div class="mt-3" id="pregunta2" style="display:none;">
+            <button class="btn btn-primary w-100 mb-2" onclick="responder(2, 'Puerto Sauce', false)">Puerto Sauce</button>
+            <button class="btn btn-primary w-100 mb-2" onclick="responder(2, 'Playa Charrúa', true)">Playa Charrúa</button>
+            <button class="btn btn-primary w-100 mb-2" onclick="responder(2, 'Playa Verde', false)">Playa Verde</button>
+            <button class="btn btn-primary w-100 mb-2" onclick="responder(2, 'Entrada con el Sábalo', false)">Entrada con el Sábalo</button>
+        </div>
+
+        <div class="mt-3" id="pregunta3" style="display:none;">
+            <button class="btn btn-primary w-100 mb-2" onclick="responder(3, 'Playa Verde', false)">Playa Verde</button>
+            <button class="btn btn-primary w-100 mb-2" onclick="responder(3, 'Entrada con el Sábalo', false)">Entrada con el Sábalo</button>
+            <button class="btn btn-primary w-100 mb-2" onclick="responder(3, 'Puerto Sauce', true)">Puerto Sauce</button>
+            <button class="btn btn-primary w-100 mb-2" onclick="responder(3, 'Playa Charrúa', false)">Playa Charrúa</button>
+        </div>
+
+        <div class="mt-3" id="pregunta4" style="display:none;">
+            <button class="btn btn-primary w-100 mb-2" onclick="responder(4, 'Playa Charrúa', false)">Playa Charrúa</button>
+            <button class="btn btn-primary w-100 mb-2" onclick="responder(4, 'Puerto Sauce', false)">Puerto Sauce</button>
+            <button class="btn btn-primary w-100 mb-2" onclick="responder(4, 'Playa Verde', false)">Playa Verde</button>
+            <button class="btn btn-primary w-100 mb-2" onclick="responder(4, 'Entrada con el Sábalo', true)">Entrada con el Sábalo</button>
+        </div>
+
+        <p id="resultado" style="display:none; margin-top:15px; font-size:18px; font-weight:bold;"></p>
+        <button id="btnSiguiente" class="btn btn-success w-100 mt-2" onclick="siguiente()" style="display:none;">Siguiente</button>
     </div>
+
+    <script src="js.js"></script>
+</body>
+</html>
